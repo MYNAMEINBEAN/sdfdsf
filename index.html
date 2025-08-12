@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>IP and Location</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #111; color: #fff; text-align: center; padding: 50px; }
+    h1 { color: #0ff; }
+    .data { margin: 10px 0; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <h1>Visitor Info</h1>
+  <div class="data" id="ip">IP: Loading...</div>
+  <div class="data" id="country">Country: Loading...</div>
+  <div class="data" id="region">Region/State: Loading...</div>
+  <div class="data" id="county">County: Loading...</div>
+  <div class="data" id="city">City: Loading...</div>
+  <div class="data" id="latlon">Coordinates: Loading...</div>
+
+  <script>
+    fetch('https://ipapi.co/json/')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('ip').textContent = 'IP: ' + data.ip;
+        document.getElementById('country').textContent = 'Country: ' + data.country_name;
+        document.getElementById('region').textContent = 'Region/State: ' + data.region;
+        document.getElementById('county').textContent = 'County: ' + (data.county || 'Unavailable');
+        document.getElementById('city').textContent = 'City: ' + data.city;
+        document.getElementById('latlon').textContent = 'Coordinates: ' + data.latitude + ', ' + data.longitude;
+      })
+      .catch(err => {
+        document.body.innerHTML += '<p>Error fetching location</p>';
+      });
+  </script>
+</body>
+</html>
